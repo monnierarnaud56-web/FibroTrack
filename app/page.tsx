@@ -171,29 +171,7 @@ export default function FibroTracker() {
             ))}
           </div>
         </div>
-
-        <div>
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
-            <MapPin className="w-3.5 h-3.5 text-amber-400" /> Zone principale
-          </label>
-          <div className="flex flex-wrap gap-1.5">
-            {BODY_ZONES.map((zone) => (
-              <button
-                key={zone}
-                type="button"
-                onClick={() => setBodyZone(zone)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                  bodyZone === zone
-                    ? 'bg-indigo-600 border-indigo-500 text-white'
-                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {zone}
-              </button>
-            ))}
-          </div>
-        </div>
-
+        
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 block">
             Ressenti / Symptôme
@@ -216,6 +194,28 @@ export default function FibroTracker() {
           </div>
         </div>
 
+<div>
+          <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
+            <MapPin className="w-3.5 h-3.5 text-amber-400" /> Zone principale
+          </label>
+          <div className="flex flex-wrap gap-1.5">
+            {BODY_ZONES.map((zone) => (
+              <button
+                key={zone}
+                type="button"
+                onClick={() => setBodyZone(zone)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                  bodyZone === zone
+                    ? 'bg-indigo-600 border-indigo-500 text-white'
+                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {zone}
+              </button>
+            ))}
+          </div>
+        </div>
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div>
             <label className="text-[11px] text-slate-400 flex items-center gap-1 mb-1">
