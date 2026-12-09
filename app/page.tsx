@@ -38,7 +38,6 @@ export default function FibroTracker() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // États du formulaire rapide
   const [painLevel, setPainLevel] = useState<number>(5);
   const [bodyZone, setBodyZone] = useState<string>('Généralisé');
   const [symptomType, setSymptomType] = useState<string>('Raideur');
@@ -47,7 +46,6 @@ export default function FibroTracker() {
 
   useEffect(() => {
     fetchLogs();
-    // Initialiser l'heure locale par défaut au format YYYY-MM-DDTHH:mm
     setDefaultLocalTime();
   }, []);
 
@@ -103,7 +101,6 @@ export default function FibroTracker() {
     setLogs(logs.filter((l) => l.id !== id));
   };
 
-  // Couleur dynamique selon l'intensité (1 à 10)
   const getPainColor = (level: number) => {
     if (level <= 3) return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
     if (level <= 6) return 'bg-amber-500/20 text-amber-400 border-amber-500/40';
@@ -118,7 +115,6 @@ export default function FibroTracker() {
     return 'bg-rose-600 text-white';
   };
 
-  // Formatage date & heure lisible
   const formatDateTime = (isoString: string) => {
     const date = new Date(isoString);
     const today = new Date();
@@ -136,7 +132,6 @@ export default function FibroTracker() {
 
   return (
     <div className="max-w-lg mx-auto min-h-screen flex flex-col pb-12 px-4 pt-6">
-      {/* EN-TÊTE MOBILE */}
       <header className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-rose-500/20">
@@ -149,9 +144,7 @@ export default function FibroTracker() {
         </div>
       </header>
 
-      {/* CARTE DE SAISIE RAPIDE */}
       <form onSubmit={handleSaveLog} className="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-5 mb-8">
-        {/* 1. INTENSITÉ 1 À 10 */}
         <div>
           <div className="flex justify-between items-center mb-2.5">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -179,7 +172,6 @@ export default function FibroTracker() {
           </div>
         </div>
 
-        {/* 2. ZONE DU CORPS */}
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
             <MapPin className="w-3.5 h-3.5 text-amber-400" /> Zone principale
@@ -202,7 +194,6 @@ export default function FibroTracker() {
           </div>
         </div>
 
-        {/* 3. TYPE DE RESSENTI */}
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 block">
             Ressenti / Symptôme
@@ -225,7 +216,6 @@ export default function FibroTracker() {
           </div>
         </div>
 
-        {/* 4. HEURE & NOTE OPTIONNELLE */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div>
             <label className="text-[11px] text-slate-400 flex items-center gap-1 mb-1">
@@ -250,7 +240,6 @@ export default function FibroTracker() {
           </div>
         </div>
 
-        {/* BOUTON DE VALIDATION */}
         <button
           type="submit"
           disabled={saving}
@@ -261,7 +250,6 @@ export default function FibroTracker() {
         </button>
       </form>
 
-      {/* HISTORIQUE CHRONOLOGIQUE */}
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
