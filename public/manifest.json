@@ -1,7 +1,7 @@
 {
   "name": "FibroLogs — Suivi des douleurs",
   "short_name": "FibroLogs",
-  "description": "Suivi quotidien et horaire des douleurs de fibromyalgie",
+  "description": "Suivi quotidien et horaires des douleurs de fibromyalgie",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090d16",
